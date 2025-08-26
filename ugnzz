@@ -1,0 +1,101 @@
+import zipfile
+
+# Chemin du fichier zip
+zip_path = '/mnt/data/depannage_auto_moto.zip'
+
+# Contenu du fichier HTML
+html_content = """
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dépannage Auto Moto 24/7</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Fond d'écran */
+        .hero {
+            background: url('depanneuse.jpg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .call-button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            color: white;
+            background-color: #e74c3c;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .call-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1.2em;
+            }
+            .call-button {
+                font-size: 1.2em;
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Dépannage Auto & Moto 24/7</h1>
+        <p>Disponible partout et à tout moment</p>
+        <a class="call-button" href="tel:0745987145">Appelez-nous : 0745987145</a>
+    </div>
+</body>
+</html>
+"""
+
+# URL de l'image de dépanneuse
+image_url = "https://images.unsplash.com/photo-1590080879949-64d3b6f0f4d1?auto=format&fit=crop&w=1950&q=80"
+image_path = '/mnt/data/depanneuse.jpg'
+
+# Télécharger l'image
+import requests
+img_data = requests.get(image_url).content
+with open(image_path, 'wb') as f:
+    f.write(img_data)
+
+# Créer le fichier zip
+with zipfile.ZipFile(zip_path, 'w') as zipf:
+    zipf.writestr('index.html', html_content)
+    zipf.write(image_path, arcname='depanneuse.jpg')
+
+zip_path
